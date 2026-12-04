@@ -1,6 +1,7 @@
 ---
 import ProjectCard from "../components/ProjectCard.astro";
 import Header from "../components/Header.astro";
+import PageHeading from "../components/PageHeading.astro";
 import Footer from "../components/Footer.astro";
 import anotherImage from "../assets/game/2025/unity1weeks.webp";
 import chartMagicianImage from "../assets/game/2025/the-chart-magician.webp";
@@ -23,6 +24,11 @@ const translatePath = useTranslatedPath(lang);
 
 <Header />
 <main class="mx-auto w-full max-w-7xl px-6 pt-4 pb-10">
+  <PageHeading
+    eyebrow="Game Dev"
+    title={t("nav.game")}
+    description={t("home.game.description")}
+  />
   <div
     class="grid grid-cols-1 justify-items-center gap-4 sm:grid-cols-2 sm:gap-8 lg:grid-cols-3 [&>article]:w-full"
   >

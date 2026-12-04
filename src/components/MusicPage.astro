@@ -1,11 +1,13 @@
 ---
 import JacketCard from "../components/JacketCard.astro";
 import Header from "../components/Header.astro";
+import PageHeading from "../components/PageHeading.astro";
 import Footer from "../components/Footer.astro";
 import { releases } from "../data/music";
-import { getLangFromUrl } from "../i18n/utils";
+import { getLangFromUrl, useTranslations } from "../i18n/utils";
 
 const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
 const localeMap = { en: "en-US", ja: "ja-JP" } as const;
 const formatDate = (date: string) =>
   new Date(date).toLocaleDateString(localeMap[lang], {
@@ -17,6 +19,11 @@ const formatDate = (date: string) =>
 
 <Header />
 <main class="mx-auto w-full max-w-7xl px-6 pt-4 pb-10">
+  <PageHeading
+    eyebrow="Music"
+    title={t("nav.music")}
+    description={t("home.musicWorks.description")}
+  />
   <div class="grid grid-cols-2 gap-4 sm:gap-8 lg:grid-cols-3">
     {
       releases.map(({ image, href, title, date }) => (

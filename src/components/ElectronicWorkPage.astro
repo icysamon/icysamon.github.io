@@ -1,6 +1,7 @@
 ---
 import ProjectCard from "../components/ProjectCard.astro";
 import Header from "../components/Header.astro";
+import PageHeading from "../components/PageHeading.astro";
 import Footer from "../components/Footer.astro";
 import tm1637Image from "../assets/electronic-work/raspberry-pi-pico-tm1637.jpg";
 import dht20Image from "../assets/electronic-work/raspberry-pi-pico-dht20.jpg";
@@ -21,6 +22,11 @@ const translatePath = useTranslatedPath(lang);
 
 <Header />
 <main class="mx-auto w-full max-w-7xl px-6 pt-4 pb-10">
+  <PageHeading
+    eyebrow="Electronic Work"
+    title={t("nav.electronicWork")}
+    description={t("home.electronicWork.description")}
+  />
   <div
     class="grid grid-cols-1 justify-items-center gap-4 sm:grid-cols-2 sm:gap-8 lg:grid-cols-3 [&>article]:w-full"
   >
