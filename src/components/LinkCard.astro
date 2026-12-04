@@ -11,7 +11,8 @@ const translatePath = useTranslatedPath(lang);
 
 const links = [
   { text: t("nav.blog"), href: t("link.blog") },
-  { text: t("nav.request"), href: translatePath("/request") },
+  // Hidden while requests are closed; uncomment to show the link again.
+  // { text: t("nav.request"), href: translatePath("/request") },
 ];
 ---
 
