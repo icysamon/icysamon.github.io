@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-label="AIツール">
+<style>
+.g{fill:#eef0f2}.s{fill:#ffffff}.f{fill:#f3f4f6}.l{fill:#d1d5db}.d{fill:#9ca3af}.a{fill:#db2777}
+.ls{stroke:#d1d5db}.ds{stroke:#9ca3af}.as{stroke:#db2777}
+@media (prefers-color-scheme: dark){
+.g{fill:#2f2e32}.s{fill:#242327}.f{fill:#1a191c}.l{fill:#46454b}.d{fill:#6f6e75}.a{fill:#f472b6}
+.ls{stroke:#46454b}.ds{stroke:#6f6e75}.as{stroke:#f472b6}}
+</style>
+<rect class="g" width="640" height="360"/>
+<rect class="s" x="86" y="110" width="140" height="140" rx="6"/>
+<rect class="s" x="250" y="110" width="140" height="140" rx="6"/>
+<rect class="s" x="414" y="110" width="140" height="140" rx="6"/>
+<g class="ds" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<path d="M156 160 c-8 -6 -18 -8 -30 -8 v52 c12 0 22 2 30 8 c8 -6 18 -8 30 -8 v-52 c-12 0 -22 2 -30 8 z M156 160 v52"/>
+<rect x="290" y="150" width="60" height="60" rx="4"/><path d="M310 150 v60 M330 150 v60 M290 170 h60 M290 190 h60"/>
+<circle cx="484" cy="180" r="28"/><path d="M485 191 v-29 c1 6 10 8 10 17"/>
+</g>
+<ellipse class="d" cx="479" cy="192" rx="7" ry="5.5" transform="rotate(-20 479 192)"/>
+<rect class="d" x="310" y="150" width="20" height="20" rx="0"/>
+<rect class="l" x="330" y="170" width="20" height="20" rx="0"/>
+<rect class="d" x="290" y="190" width="20" height="20" rx="0"/>
+<path class="a" d="M402 76 q3 17 20 20 q-17 3 -20 20 q-3 -17 -20 -20 q17 -3 20 -20 z"/>
+<path class="a" d="M430 60 q1.5 8.5 10 10 q-8.5 1.5 -10 10 q-1.5 -8.5 -10 -10 q8.5 -1.5 10 -10 z" opacity=".5"/>
+</svg>

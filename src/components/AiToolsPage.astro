@@ -1,0 +1,125 @@
+---
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import PageHeading from "../components/PageHeading.astro";
+import { getLangFromUrl, useTranslations } from "../i18n/utils";
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+
+// Illustrations live in public/ai-tools/ (icysamon UI style SVGs that follow the OS light/dark setting)
+const tools = [
+  {
+    title: t("aiTools.epub.title"),
+    description: t("aiTools.epub.description"),
+    href: t("aiTools.epub.url"),
+    source: "https://github.com/icysamon/epub",
+    image: "/ai-tools/epub.svg",
+  },
+  {
+    title: t("aiTools.mosaic.title"),
+    description: t("aiTools.mosaic.description"),
+    href: t("aiTools.mosaic.url"),
+    source: "https://github.com/icysamon/mosaic",
+    image: "/ai-tools/mosaic.svg",
+  },
+  {
+    title: t("aiTools.midi.title"),
+    description: t("aiTools.midi.description"),
+    href: t("aiTools.midi.url"),
+    source: "https://github.com/icysamon/midi",
+    image: "/ai-tools/midi.svg",
+  },
+];
+---
+
+<Header />
+<!-- icysamon UI: same 90% / 1024px container as the homepage, panels separated by tint only -->
+<main class="mx-auto mt-4 mb-10 w-[90%] max-w-5xl">
+  <PageHeading
+    eyebrow="AI Tools"
+    title={t("nav.aiTools")}
+    description={t("aiTools.description")}
+  />
+
+  <ul class="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3">
+    {
+      tools.map(({ title, description, href, source, image }) => (
+        <li class="group relative flex flex-col overflow-hidden rounded-md bg-slate-500/5 transition-colors duration-150 hover:bg-slate-500/10 dark:bg-white/5 dark:hover:bg-white/10">
+          <div class="aspect-video overflow-hidden">
+            <img
+              src={image}
+              alt=""
+              width="640"
+              height="360"
+              loading="lazy"
+              class="size-full object-cover transition-[scale] duration-500 ease-[cubic-bezier(0.2,0,0,1)] group-hover:scale-105 motion-reduce:transition-none"
+            />
+          </div>
+
+          <div class="flex flex-1 flex-col gap-3 p-5">
+            <p class="text-xs font-medium tracking-[0.1em] text-pink-600 uppercase dark:text-pink-400">
+              Tool
+            </p>
+            <h2 class="text-lg/7 font-bold text-gray-900 dark:text-gray-50">
+              {/* Stretched link: the whole card opens the tool */}
+              <a
+                href={href}
+                class="after:absolute after:inset-0 focus-visible:outline-none after:rounded-md focus-visible:after:outline-2 focus-visible:after:outline-offset-2 focus-visible:after:outline-pink-600 dark:focus-visible:after:outline-pink-400"
+              >
+                {title}
+              </a>
+            </h2>
+            <p class="flex-1 text-sm/relaxed text-gray-600 dark:text-gray-300">
+              {description}
+            </p>
+
+            <div class="flex items-center gap-2 pt-1">
+              <span class="inline-flex items-center gap-1.5 rounded-sm bg-gray-100 px-3 py-2.5 text-sm font-medium text-gray-600 transition group-hover:text-gray-900 dark:bg-[#1a191c] dark:text-gray-300 dark:group-hover:text-gray-50">
+                {t("aiTools.open")}
+                <svg
+                  aria-hidden="true"
+                  xmlns="http://www.w3.org/2000/svg"
+                  class="size-4"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                  stroke-width="2"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="M7 17 17 7M9 7h8v8"
+                  />
+                </svg>
+              </span>
+              {/* Sits above the stretched link so it stays clickable on its own */}
+              <a
+                href={source}
+                class="relative z-10 inline-flex items-center gap-1.5 rounded-sm bg-gray-100 px-3 py-2.5 text-sm font-medium text-gray-600 transition hover:text-gray-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pink-600 dark:bg-[#1a191c] dark:text-gray-300 dark:hover:text-gray-50 dark:focus-visible:outline-pink-400"
+              >
+                <svg
+                  aria-hidden="true"
+                  xmlns="http://www.w3.org/2000/svg"
+                  class="size-4"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                  stroke-width="2"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="m8 8-4 4 4 4M16 8l4 4-4 4"
+                  />
+                </svg>
+                {t("aiTools.source")}
+              </a>
+            </div>
+          </div>
+        </li>
+      ))
+    }
+  </ul>
+</main>
+<Footer />

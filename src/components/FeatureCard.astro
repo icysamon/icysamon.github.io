@@ -5,7 +5,8 @@ import { Image } from "astro:assets";
 interface Props {
   title: string;
   description: string;
-  image: ImageMetadata;
+  // An imported raster image, or a path under public/ for an SVG illustration
+  image: ImageMetadata | string;
   href: string;
 }
 
@@ -21,15 +22,24 @@ const { title, description, image, href } = Astro.props;
     class="relative aspect-video overflow-hidden bg-slate-500/10 sm:aspect-auto dark:bg-white/10"
   >
     <!-- Card is at most 672px wide (90vw on phones); the image takes 3/5 of it from sm -->
-    <Image
-      alt=""
-      src={image}
-      width={672}
-      widths={[400, 672, 960, 1344]}
-      sizes="(min-width: 640px) min(54vw, 404px), min(90vw, 42rem)"
-      loading="eager"
-      class="absolute inset-0 size-full object-cover transition-[scale] duration-500 ease-[cubic-bezier(0.2,0,0,1)] group-hover:scale-105 motion-reduce:transition-none"
-    />
+    {typeof image === "string" ? (
+      <img
+        alt=""
+        src={image}
+        loading="eager"
+        class="absolute inset-0 size-full object-cover transition-[scale] duration-500 ease-[cubic-bezier(0.2,0,0,1)] group-hover:scale-105 motion-reduce:transition-none"
+      />
+    ) : (
+      <Image
+        alt=""
+        src={image}
+        width={672}
+        widths={[400, 672, 960, 1344]}
+        sizes="(min-width: 640px) min(54vw, 404px), min(90vw, 42rem)"
+        loading="eager"
+        class="absolute inset-0 size-full object-cover transition-[scale] duration-500 ease-[cubic-bezier(0.2,0,0,1)] group-hover:scale-105 motion-reduce:transition-none"
+      />
+    )}
   </div>
 
   <div class="flex flex-col justify-center gap-2 p-5 sm:p-6">

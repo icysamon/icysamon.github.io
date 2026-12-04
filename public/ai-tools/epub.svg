@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-label="EPUB・PDF編集ツール">
+<style>
+.g{fill:#eef0f2}.s{fill:#ffffff}.f{fill:#f3f4f6}.l{fill:#d1d5db}.d{fill:#9ca3af}.a{fill:#db2777}
+.ls{stroke:#d1d5db}.ds{stroke:#9ca3af}.as{stroke:#db2777}
+@media (prefers-color-scheme: dark){
+.g{fill:#2f2e32}.s{fill:#242327}.f{fill:#1a191c}.l{fill:#46454b}.d{fill:#6f6e75}.a{fill:#f472b6}
+.ls{stroke:#46454b}.ds{stroke:#6f6e75}.as{stroke:#f472b6}}
+</style>
+<rect class="g" width="640" height="360"/>
+<rect class="s" x="96" y="48" width="448" height="264" rx="6"/>
+<rect class="f" x="128" y="80" width="136" height="200" rx="4"/>
+<rect class="l" x="128" y="80" width="10" height="200" rx="0"/>
+<rect class="d" x="156" y="112" width="84" height="10" rx="2"/>
+<rect class="l" x="156" y="130" width="56" height="8" rx="2"/>
+<path class="ds" d="M168 244 l24 -30 l16 18 l10 -12 l22 24 z" fill="none" stroke-width="2" stroke-linejoin="round"/>
+<circle class="ds" cx="222" cy="196" r="7" fill="none" stroke-width="2"/>
+<rect class="l" x="296" y="88" width="48" height="8" rx="2"/>
+<rect class="f" x="296" y="104" width="216" height="28" rx="4"/>
+<rect class="d" x="308" y="115" width="96" height="6" rx="2"/>
+<rect class="l" x="296" y="144" width="56" height="8" rx="2"/>
+<rect class="f" x="296" y="160" width="216" height="28" rx="4"/>
+<rect class="d" x="308" y="171" width="72" height="6" rx="2"/>
+<rect class="l" x="296" y="200" width="64" height="8" rx="2"/>
+<rect class="f" x="296" y="216" width="216" height="28" rx="4"/>
+<rect class="d" x="308" y="227" width="40" height="6" rx="2"/>
+<rect class="a" x="432" y="264" width="80" height="28" rx="4"/>
+<rect class="s" x="452" y="275" width="40" height="6" rx="2"/>
+</svg>

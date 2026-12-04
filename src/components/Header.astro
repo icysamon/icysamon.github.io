@@ -25,13 +25,23 @@ const pathWithoutLang =
           icysamon
         </a>
         <nav aria-label="Global" class="hidden md:block">
-          <ul class="flex items-center gap-7 text-[0.9375rem] tracking-wide">
+          <!-- gap-5 below lg so five items still fit beside the language menu at 768px (English is the widest) -->
+          <ul class="flex items-center gap-5 text-[0.9375rem] tracking-wide whitespace-nowrap lg:gap-7">
             <li>
               <a
                 class="font-medium text-gray-600 transition hover:text-gray-900 dark:text-gray-300 dark:hover:text-white"
                 href={translatePath("/about")}
               >
                 {t("nav.about")}
+              </a>
+            </li>
+
+            <li>
+              <a
+                class="font-medium text-gray-600 transition hover:text-gray-900 dark:text-gray-300 dark:hover:text-white"
+                href={translatePath("/ai-tools")}
+              >
+                {t("nav.aiTools")}
               </a>
             </li>
 
@@ -199,6 +209,7 @@ const pathWithoutLang =
       {
         [
           { href: "/about", label: t("nav.about") },
+          { href: "/ai-tools", label: t("nav.aiTools") },
           { href: "/music", label: t("nav.music") },
           { href: "/electronic-work", label: t("nav.electronicWork") },
           { href: "/game", label: t("nav.game") },

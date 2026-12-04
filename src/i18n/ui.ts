@@ -81,6 +81,23 @@ export const ui = {
 
     'game.unfinishedPuzzle.title': '未完成のパズル',
     'game.unfinishedPuzzle.description': '「BOOOMJAM（中国）」の参加作です。',
+
+    // AI tools
+    'nav.aiTools': 'AIツール',
+    'home.aiTools.title': 'AIツール',
+    'home.aiTools.description': 'AI で作成した Web ツールです。',
+    'aiTools.description': 'AI で作成した Web ツールです。',
+    'aiTools.open': '開く',
+    'aiTools.source': 'ソース',
+    'aiTools.epub.title': 'EPUB・PDF編集ツール',
+    'aiTools.epub.description': 'EPUB と PDF のタイトル・作者・シリーズ・表紙を、1冊ずつでもまとめてでも書き換えられます。ファイルはアップロードされず、すべて手元で処理されます。',
+    'aiTools.epub.url': 'https://epub.icysamon.com',
+    'aiTools.mosaic.title': '画像モザイク',
+    'aiTools.mosaic.description': '画像の一部にモザイク・ぼかし・塗りつぶしをかける、ブラウザだけで動く道具です。',
+    'aiTools.mosaic.url': 'https://mosaic.icysamon.com',
+    'aiTools.midi.title': 'MIDI プレイヤー',
+    'aiTools.midi.description': '音声ファイルと MIDI ファイルを読み込んで、音に合わせて MIDI を可視化しながら再生します。',
+    'aiTools.midi.url': 'https://midi.icysamon.com',
   },
   en: {
     'nav.home': 'Home',
@@ -153,5 +170,22 @@ export const ui = {
 
     'game.unfinishedPuzzle.title': 'Unfinished Puzzle',
     'game.unfinishedPuzzle.description': 'An entry for "BOOOMJAM (China)".',
+
+    // AI tools
+    'nav.aiTools': 'AI Tools',
+    'home.aiTools.title': 'AI Tools',
+    'home.aiTools.description': 'Web tools made with AI.',
+    'aiTools.description': 'Web tools made with AI.',
+    'aiTools.open': 'Open',
+    'aiTools.source': 'Source',
+    'aiTools.epub.title': 'EPUB & PDF Editor',
+    'aiTools.epub.description': 'Edit the title, author, series and cover of EPUB and PDF files, one book at a time or in batches. Everything runs on your device; files are never uploaded.',
+    'aiTools.epub.url': 'https://epub.icysamon.com',
+    'aiTools.mosaic.title': 'Image Mosaic',
+    'aiTools.mosaic.description': 'A quiet browser tool for pixelating, blurring, or covering parts of an image.',
+    'aiTools.mosaic.url': 'https://mosaic.icysamon.com/en/',
+    'aiTools.midi.title': 'MIDI Player',
+    'aiTools.midi.description': 'Load an audio file and a MIDI file, then play them back with the MIDI visualized in time with the sound.',
+    'aiTools.midi.url': 'https://midi.icysamon.com',
   },
 } as const;
