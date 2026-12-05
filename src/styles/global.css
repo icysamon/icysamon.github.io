@@ -32,8 +32,11 @@ body::-webkit-scrollbar-thumb {
   }
 }
 
-/* Disable double-tap zoom on touch devices; pinch zoom still works. */
-html {
+/* Disable double-tap zoom on touch devices; pinch zoom still works.
+   On every element, not just html: iPhone Safari only honors it on the element that was tapped. */
+*,
+*::before,
+*::after {
   touch-action: manipulation;
 }
 
