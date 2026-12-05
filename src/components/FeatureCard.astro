@@ -8,9 +8,12 @@ interface Props {
   // An imported raster image, or a path under public/ for an SVG illustration
   image: ImageMetadata | string;
   href: string;
+  // CSS object-position for the cropped image, e.g. "50% 70%"; centered when omitted
+  imagePosition?: string;
 }
 
-const { title, description, image, href } = Astro.props;
+const { title, description, image, href, imagePosition } = Astro.props;
+const imageStyle = imagePosition ? `object-position: ${imagePosition}` : undefined;
 ---
 
 <!-- Same layout as the blog's featured post card (blog.icysamon.com): image on top on phones, image 3fr / text 2fr from sm, 288px tall -->
@@ -27,6 +30,7 @@ const { title, description, image, href } = Astro.props;
         alt=""
         src={image}
         loading="eager"
+        style={imageStyle}
         class="absolute inset-0 size-full object-cover transition-[scale] duration-500 ease-[cubic-bezier(0.2,0,0,1)] group-hover:scale-105 motion-reduce:transition-none"
       />
     ) : (
@@ -37,6 +41,7 @@ const { title, description, image, href } = Astro.props;
         widths={[400, 672, 960, 1344]}
         sizes="(min-width: 640px) min(54vw, 404px), min(90vw, 42rem)"
         loading="eager"
+        style={imageStyle}
         class="absolute inset-0 size-full object-cover transition-[scale] duration-500 ease-[cubic-bezier(0.2,0,0,1)] group-hover:scale-105 motion-reduce:transition-none"
       />
     )}

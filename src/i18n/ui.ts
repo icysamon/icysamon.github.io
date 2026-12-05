@@ -83,13 +83,13 @@ export const ui = {
     'game.unfinishedPuzzle.description': '「BOOOMJAM（中国）」の参加作です。',
 
     // AI tools
-    'nav.aiTools': 'AIツール',
-    'home.aiTools.title': 'AIツール',
+    'nav.aiTools': 'AI ツール',
+    'home.aiTools.title': 'AI ツール',
     'home.aiTools.description': 'AI で作成した Web ツールです。',
     'aiTools.description': 'AI で作成した Web ツールです。',
     'aiTools.open': '開く',
     'aiTools.source': 'ソース',
-    'aiTools.epub.title': 'EPUB・PDF編集ツール',
+    'aiTools.epub.title': 'EPUB・PDF 編集ツール',
     'aiTools.epub.description': 'EPUB と PDF のタイトル・作者・シリーズ・表紙を、1冊ずつでもまとめてでも書き換えられます。ファイルはアップロードされず、すべて手元で処理されます。',
     'aiTools.epub.url': 'https://epub.icysamon.com',
     'aiTools.mosaic.title': '画像モザイク',
