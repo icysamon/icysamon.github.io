@@ -75,7 +75,7 @@ const tools = [
             </p>
 
             <div class="flex items-center gap-2 pt-1">
-              <span class="inline-flex items-center gap-1.5 rounded-sm bg-gray-100 px-3 py-2.5 text-sm font-medium text-gray-600 transition group-hover:text-gray-900 dark:bg-[#1a191c] dark:text-gray-300 dark:group-hover:text-gray-50">
+              <span class="inline-flex items-center gap-1.5 rounded-sm bg-gray-100 px-3 py-2.5 text-sm font-medium text-gray-600 transition group-hover:bg-white group-hover:text-gray-900 group-has-[.source-button:hover]:bg-gray-100 group-has-[.source-button:hover]:text-gray-600 dark:bg-[#1a191c] dark:text-gray-300 dark:group-hover:bg-[#2c2b30] dark:group-hover:text-white dark:group-has-[.source-button:hover]:bg-[#1a191c] dark:group-has-[.source-button:hover]:text-gray-300">
                 {t("aiTools.open")}
                 <svg
                   aria-hidden="true"
@@ -93,10 +93,10 @@ const tools = [
                   />
                 </svg>
               </span>
-              {/* Sits above the stretched link so it stays clickable on its own */}
+              {/* Sits above the stretched link so it stays clickable on its own. While it is hovered, "Open" goes back to grey so only one button is lit */}
               <a
                 href={source}
-                class="relative z-10 inline-flex items-center gap-1.5 rounded-sm bg-gray-100 px-3 py-2.5 text-sm font-medium text-gray-600 transition hover:text-gray-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pink-600 dark:bg-[#1a191c] dark:text-gray-300 dark:hover:text-gray-50 dark:focus-visible:outline-pink-400"
+                class="source-button relative z-10 inline-flex items-center gap-1.5 rounded-sm bg-gray-100 px-3 py-2.5 text-sm font-medium text-gray-600 transition hover:bg-white hover:text-gray-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pink-600 dark:bg-[#1a191c] dark:text-gray-300 dark:hover:bg-[#2c2b30] dark:hover:text-white dark:focus-visible:outline-pink-400"
               >
                 <svg
                   aria-hidden="true"

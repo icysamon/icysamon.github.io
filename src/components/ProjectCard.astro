@@ -32,14 +32,15 @@ const formattedDate = new Date(date).toLocaleDateString(localeMap[lang], {
   year: "numeric",
 });
 
-// Same buttons as the AI tools page
+// Same buttons as the AI tools page: filled like the language menu items on hover
 const buttonClass =
   "inline-flex items-center gap-1.5 rounded-sm bg-gray-100 px-3 py-2.5 text-sm font-medium text-gray-600 dark:bg-[#1a191c] dark:text-gray-300";
-const linkButtonClass = `${buttonClass} transition hover:text-gray-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pink-600 dark:hover:text-gray-50 dark:focus-visible:outline-pink-400`;
+const linkButtonClass = `${buttonClass} transition hover:bg-white hover:text-gray-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pink-600 dark:hover:bg-[#2c2b30] dark:hover:text-white dark:focus-visible:outline-pink-400`;
 ---
 
+<!-- With buttons, hovering anywhere on the card tints it and zooms the photo, like the AI tools page -->
 <article
-  class="flex max-w-lg flex-col overflow-hidden rounded-md bg-slate-500/5 dark:bg-white/5"
+  class={`flex max-w-lg flex-col overflow-hidden rounded-md bg-slate-500/5 dark:bg-white/5 ${showButtons ? "group cursor-default transition-colors duration-150 hover:bg-slate-500/10 dark:hover:bg-white/10" : ""}`}
 >
   <Link href={href} class="block overflow-hidden">
     <!-- Column width of the grid: 1 column (max-w-lg), 2 from sm, 3 from lg, inside max-w-7xl minus px-6 and the gaps -->
@@ -50,7 +51,7 @@ const linkButtonClass = `${buttonClass} transition hover:text-gray-900 focus-vis
       widths={[400, 600, 800, 1024]}
       sizes="(min-width: 1280px) 390px, (min-width: 1024px) calc((100vw - 112px) / 3), (min-width: 640px) calc((100vw - 80px) / 2), min(calc(100vw - 48px), 32rem)"
       loading="eager"
-      class={`h-56 w-full object-cover sm:h-48 lg:h-64 ${href ? "transition-[scale] duration-500 ease-[cubic-bezier(0.2,0,0,1)] hover:scale-105 motion-reduce:transition-none" : ""}`}
+      class={`h-56 w-full object-cover sm:h-48 lg:h-64 transition-[scale] duration-500 ease-[cubic-bezier(0.2,0,0,1)] motion-reduce:transition-none ${showButtons ? "group-hover:scale-105" : "hover:scale-105"}`}
     />
   </Link>
 
