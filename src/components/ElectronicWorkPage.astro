@@ -5,6 +5,9 @@ import PageHeading from "../components/PageHeading.astro";
 import Footer from "../components/Footer.astro";
 import wifiCsiImage from "../assets/electronic-work/m5stickc-plus-wifi-csi.webp";
 import homekitImage from "../assets/electronic-work/raspberry-pi-pico-homekit.webp";
+import csi3dImage from "../assets/electronic-work/esp32-wifi-csi-3d.jpg";
+import atoms3StandImage from "../assets/electronic-work/atoms3-stand.webp";
+import ledMatrixImage from "../assets/electronic-work/raspberry-pi-pico-led-matrix.png";
 import tm1637Image from "../assets/electronic-work/raspberry-pi-pico-tm1637.jpg";
 import dht20Image from "../assets/electronic-work/raspberry-pi-pico-dht20.jpg";
 import sg90Image from "../assets/electronic-work/raspberry-pi-pico-sg90.jpg";
@@ -51,9 +54,26 @@ const blogPost = (path: string) =>
       imageAlt="HomeKit"
     />
     <ProjectCard
+      title={t("project.ledMatrix.title")}
+      description={t("project.ledMatrix.description")}
+      article={blogPost("2026/07/raspberry-pi-pico-led-matrix")}
+      date="2026-07-25"
+      image={ledMatrixImage}
+      imageAlt="LED Matrix"
+    />
+    <ProjectCard
+      title={t("project.csi3d.title")}
+      description={t("project.csi3d.description")}
+      article={blogPost("2026/07/godot-wifi-csi-3d")}
+      date="2026-07-17"
+      image={csi3dImage}
+      imageAlt="Wi-Fi CSI 3D"
+    />
+    <ProjectCard
       title={t("project.tm1637.title")}
       description={t("project.tm1637.description")}
       source="https://github.com/icysamon/rpi-pico-tm1637"
+      article={blogPost("2026/02/rpi-tm1637-wifi-clock")}
       date="2026-01-15"
       image={tm1637Image}
       imageAlt="TM1637"
@@ -66,6 +86,14 @@ const blogPost = (path: string) =>
       date="2025-10-29"
       image={dht20Image}
       imageAlt="DHT20"
+    />
+    <ProjectCard
+      title={t("project.atoms3Stand.title")}
+      description={t("project.atoms3Stand.description")}
+      article={blogPost("2025/08/atoms3-stand")}
+      date="2025-08-31"
+      image={atoms3StandImage}
+      imageAlt="AtomS3"
     />
     <ProjectCard
       title={t("project.pixelFontsDesigner.title")}

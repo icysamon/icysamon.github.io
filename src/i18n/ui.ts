@@ -56,6 +56,15 @@ export const ui = {
     'project.homekit.title': 'HomeKit ライブラリ（C/C++）',
     'project.homekit.description': 'Raspberry Pi Pico W / Pico 2 W をブリッジなしで Apple HomeKit のアクセサリにする C ライブラリです。',
 
+    'project.ledMatrix.title': 'LED マトリクス（C/C++）',
+    'project.ledMatrix.description': 'Raspberry Pi Pico W で、9個の LED を6本の線だけでダイナミック点灯させます。',
+
+    'project.csi3d.title': 'Wi-Fi CSI サブキャリア可視化（Godot）',
+    'project.csi3d.description': 'ESP32 で取得した Wi-Fi CSI のサブキャリアを層に分け、振幅の変化に合わせて揺れる 3D で表示します。',
+
+    'project.atoms3Stand.title': 'AtomS3 スタンド（3D プリント）',
+    'project.atoms3Stand.description': 'M5Stack AtomS3 を立てて置くためのスタンドを Fusion で設計し、3D プリンターで出力しました。',
+
     'project.tm1637.title': 'TM1637 ライブラリ（C/C++）',
     'project.tm1637.description': 'Raspberry Pi Pico 向け、ディスプレイチップ TM1637 の C/C++ ライブラリです。',
 
@@ -154,6 +163,15 @@ export const ui = {
 
     'project.homekit.title': 'HomeKit Library (C/C++)',
     'project.homekit.description': 'A C library that turns a Raspberry Pi Pico W / Pico 2 W into an Apple HomeKit accessory, with no bridge required.',
+
+    'project.ledMatrix.title': 'LED Matrix (C/C++)',
+    'project.ledMatrix.description': 'Drives nine LEDs with only six wires from a Raspberry Pi Pico W, using dynamic lighting.',
+
+    'project.csi3d.title': 'Wi-Fi CSI Subcarrier Visualizer (Godot)',
+    'project.csi3d.description': 'Shows Wi-Fi CSI from an ESP32 in 3D, with each subcarrier on its own layer that sways as its amplitude changes.',
+
+    'project.atoms3Stand.title': 'AtomS3 Stand (3D Printed)',
+    'project.atoms3Stand.description': 'A stand that holds the M5Stack AtomS3 upright, designed in Fusion and made on a 3D printer.',
 
     'project.tm1637.title': 'TM1637 Library (C/C++)',
     'project.tm1637.description': 'A C/C++ library for the TM1637 display chip on the Raspberry Pi Pico.',
