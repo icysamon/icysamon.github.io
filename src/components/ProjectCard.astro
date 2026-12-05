@@ -1,32 +1,45 @@
 ---
 import type { ImageMetadata } from "astro";
 import { Image } from "astro:assets";
+import { getLangFromUrl, useTranslations } from "../i18n/utils";
 
 interface Props {
   title: string;
   description: string;
   date: string;
-  // Leave out for a project with nothing to link to yet
+  // Where the card goes, with no buttons (game pages). Leave out to show the source / article / private buttons instead
   href?: string;
+  // Source code repository; leave out when it isn't public
+  source?: string;
+  // Blog post about the project, in the page's language
+  article?: string;
   image: ImageMetadata;
   imageAlt: string;
 }
-import { getLangFromUrl } from "../i18n/utils";
 
-const { title, description, date, href, image, imageAlt } = Astro.props;
-// A link when there is somewhere to go, otherwise a plain block
-const Link = href ? "a" : "div";
+const { title, description, date, href: linkTo, source, article, image, imageAlt } =
+  Astro.props;
 const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+// With href the image and title link there; otherwise they are plain blocks and the buttons do the linking
+const href = linkTo;
+const showButtons = !linkTo;
+const Link = href ? "a" : "div";
 const localeMap = { en: "en-US", ja: "ja-JP" } as const;
 const formattedDate = new Date(date).toLocaleDateString(localeMap[lang], {
   day: "numeric",
   month: "short",
   year: "numeric",
 });
+
+// Same buttons as the AI tools page
+const buttonClass =
+  "inline-flex items-center gap-1.5 rounded-sm bg-gray-100 px-3 py-2.5 text-sm font-medium text-gray-600 dark:bg-[#1a191c] dark:text-gray-300";
+const linkButtonClass = `${buttonClass} transition hover:text-gray-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pink-600 dark:hover:text-gray-50 dark:focus-visible:outline-pink-400`;
 ---
 
 <article
-  class="max-w-lg overflow-hidden rounded-md bg-slate-500/5 dark:bg-white/5"
+  class="flex max-w-lg flex-col overflow-hidden rounded-md bg-slate-500/5 dark:bg-white/5"
 >
   <Link href={href} class="block overflow-hidden">
     <!-- Column width of the grid: 1 column (max-w-lg), 2 from sm, 3 from lg, inside max-w-7xl minus px-6 and the gaps -->
@@ -37,11 +50,11 @@ const formattedDate = new Date(date).toLocaleDateString(localeMap[lang], {
       widths={[400, 600, 800, 1024]}
       sizes="(min-width: 1280px) 390px, (min-width: 1024px) calc((100vw - 112px) / 3), (min-width: 640px) calc((100vw - 80px) / 2), min(calc(100vw - 48px), 32rem)"
       loading="eager"
-      class="h-56 w-full object-cover transition-[scale] duration-500 ease-[cubic-bezier(0.2,0,0,1)] hover:scale-105 motion-reduce:transition-none sm:h-48 lg:h-64"
+      class={`h-56 w-full object-cover sm:h-48 lg:h-64 ${href ? "transition-[scale] duration-500 ease-[cubic-bezier(0.2,0,0,1)] hover:scale-105 motion-reduce:transition-none" : ""}`}
     />
   </Link>
 
-  <div class="p-4 sm:p-6">
+  <div class="flex flex-1 flex-col p-4 sm:p-6">
     <time
       datetime={date}
       class="block text-xs text-gray-500 dark:text-gray-400"
@@ -56,9 +69,78 @@ const formattedDate = new Date(date).toLocaleDateString(localeMap[lang], {
     </Link>
 
     <p
-      class="mt-2 line-clamp-3 text-sm/relaxed text-gray-700 dark:text-gray-300"
+      class="mt-2 line-clamp-3 flex-1 text-sm/relaxed text-gray-700 dark:text-gray-300"
     >
       {description}
     </p>
+
+    <!-- Buttons sit at the bottom so they line up across a row of cards -->
+    {showButtons && (
+    <div class="mt-4 flex items-center gap-2">
+      {
+        source && (
+          <a href={source} class={linkButtonClass}>
+            <svg
+              aria-hidden="true"
+              xmlns="http://www.w3.org/2000/svg"
+              class="size-4"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="m8 8-4 4 4 4M16 8l4 4-4 4"
+              />
+            </svg>
+            {t("project.source")}
+          </a>
+        )
+      }
+      {
+        article && (
+          <a href={article} class={linkButtonClass}>
+            <svg
+              aria-hidden="true"
+              xmlns="http://www.w3.org/2000/svg"
+              class="size-4"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Zm0 0v5h5M9 13h6M9 17h6"
+              />
+            </svg>
+            {t("project.article")}
+          </a>
+        )
+      }
+      {
+        !source && !article && (
+          <span class={`${buttonClass} opacity-70`}>
+            <svg
+              aria-hidden="true"
+              xmlns="http://www.w3.org/2000/svg"
+              class="size-4"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <rect x="5" y="11" width="14" height="10" rx="2" />
+              <path stroke-linecap="round" d="M8 11V7a4 4 0 0 1 8 0v4" />
+            </svg>
+            {t("project.private")}
+          </span>
+        )
+      }
+    </div>
+    )}
   </div>
 </article>

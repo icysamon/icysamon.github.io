@@ -20,6 +20,9 @@ import {
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
 const translatePath = useTranslatedPath(lang);
+// A post on blog.icysamon.com, in this page's language
+const blogPost = (path: string) =>
+  `https://blog.icysamon.com${lang === "en" ? "/en" : ""}/posts/${path}/`;
 ---
 
 <Header />
@@ -42,7 +45,7 @@ const translatePath = useTranslatedPath(lang);
     <ProjectCard
       title={t("project.homekit.title")}
       description={t("project.homekit.description")}
-      href="https://github.com/icysamon/rpi-pico-homekit"
+      source="https://github.com/icysamon/rpi-pico-homekit"
       date="2026-11-14"
       image={homekitImage}
       imageAlt="HomeKit"
@@ -50,7 +53,7 @@ const translatePath = useTranslatedPath(lang);
     <ProjectCard
       title={t("project.tm1637.title")}
       description={t("project.tm1637.description")}
-      href="https://github.com/icysamon/rpi-pico-tm1637"
+      source="https://github.com/icysamon/rpi-pico-tm1637"
       date="2026-01-15"
       image={tm1637Image}
       imageAlt="TM1637"
@@ -58,7 +61,8 @@ const translatePath = useTranslatedPath(lang);
     <ProjectCard
       title={t("project.dht20.title")}
       description={t("project.dht20.description")}
-      href="https://github.com/icysamon/rpi-pico-dht20"
+      source="https://github.com/icysamon/rpi-pico-dht20"
+      article={blogPost("2024/11/using-dht20-with-raspberry-pi-pico")}
       date="2025-10-29"
       image={dht20Image}
       imageAlt="DHT20"
@@ -66,7 +70,7 @@ const translatePath = useTranslatedPath(lang);
     <ProjectCard
       title={t("project.pixelFontsDesigner.title")}
       description={t("project.pixelFontsDesigner.description")}
-      href="https://github.com/icysamon/pixel-fonts-designer"
+      source="https://github.com/icysamon/pixel-fonts-designer"
       date="2025-07-11"
       image={pixelFontsDesignerImage}
       imageAlt="Pixel Fonts Designer"
@@ -74,7 +78,8 @@ const translatePath = useTranslatedPath(lang);
     <ProjectCard
       title={t("project.sg90.title")}
       description={t("project.sg90.description")}
-      href="https://github.com/icysamon/rpi-pico-sg-90"
+      source="https://github.com/icysamon/rpi-pico-sg-90"
+      article={blogPost("2024/10/raspberry-pi-pico-sg-90-controlled")}
       date="2024-09-21"
       image={sg90Image}
       imageAlt="SG-90"
@@ -82,7 +87,7 @@ const translatePath = useTranslatedPath(lang);
     <ProjectCard
       title={t("project.stm32DHT20.title")}
       description={t("project.stm32DHT20.description")}
-      href="https://github.com/icysamon/stm32-dht20"
+      source="https://github.com/icysamon/stm32-dht20"
       date="2024-02-07"
       image={stm32Image}
       imageAlt="STM32"

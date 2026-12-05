@@ -46,6 +46,10 @@ export const ui = {
     //'home.music.description': '音楽作品です。オリジナル曲やカバー曲を公開しています。',
 
     // Projects
+    'project.source': 'ソース',
+    'project.article': '記事',
+    'project.private': '非公開',
+
     'project.wifiCsi.title': 'M5StickC Plus：Wi-Fi CSI 送受信（Arduino）',
     'project.wifiCsi.description': '2台の M5StickC Plus で Wi-Fi の CSI（チャネル状態情報）を送受信し、電波の揺らぎを波形で表示します。',
 
@@ -141,6 +145,10 @@ export const ui = {
     //'home.music.description': 'This is a music work. Original songs and cover songs are published.',
 
     // Projects
+    'project.source': 'Source',
+    'project.article': 'Article',
+    'project.private': 'Private',
+
     'project.wifiCsi.title': 'M5StickC Plus: Wi-Fi CSI Sender & Receiver (Arduino)',
     'project.wifiCsi.description': 'Two M5StickC Plus devices send and receive Wi-Fi CSI (channel state information) and show how the signal shifts as a waveform.',
 
