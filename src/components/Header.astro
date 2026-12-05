@@ -24,9 +24,9 @@ const pathWithoutLang =
         >
           icysamon
         </a>
-        <nav aria-label="Global" class="hidden md:block">
-          <!-- gap-5 below lg so five items still fit beside the language menu at 768px (English is the widest) -->
-          <ul class="flex items-center gap-5 text-[0.9375rem] tracking-wide whitespace-nowrap lg:gap-7">
+        <!-- Same as blog.icysamon.com: the full menu from 853px, 28px apart; below that, the menu button -->
+        <nav aria-label="Global" class="hidden min-[853px]:block">
+          <ul class="flex items-center gap-7 text-[0.9375rem] tracking-wide whitespace-nowrap">
             <li>
               <a
                 class="font-medium text-gray-600 transition hover:text-gray-900 dark:text-gray-300 dark:hover:text-white"
@@ -155,7 +155,7 @@ const pathWithoutLang =
 
         <button
           id="menu-button"
-        class="block rounded-sm bg-gray-100 p-2.5 text-gray-600 transition hover:text-gray-600/75 md:hidden dark:bg-[#1a191c] dark:text-gray-300"
+        class="block rounded-sm bg-gray-100 p-2.5 text-gray-600 transition hover:text-gray-600/75 min-[853px]:hidden dark:bg-[#1a191c] dark:text-gray-300"
       >
         <span class="sr-only">Toggle menu</span>
         <svg
@@ -181,7 +181,7 @@ const pathWithoutLang =
   <nav
     id="mobile-menu"
     aria-label="Mobile"
-    class="fixed inset-0 z-50 hidden overflow-y-auto bg-white px-6 py-20 md:hidden dark:bg-[#242327]"
+    class="fixed inset-0 z-50 hidden overflow-y-auto bg-white px-6 py-20 min-[853px]:hidden dark:bg-[#242327]"
   >
     <button
       id="menu-close"
