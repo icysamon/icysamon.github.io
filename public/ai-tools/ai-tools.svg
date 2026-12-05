@@ -1,10 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-label="AIツール">
+<!-- Homepage card cover: light colors in dark mode too (the tool illustrations switch to dark) -->
 <style>
 .g{fill:#eef0f2}.s{fill:#ffffff}.f{fill:#f3f4f6}.l{fill:#d1d5db}.d{fill:#9ca3af}.a{fill:#db2777}
 .ls{stroke:#d1d5db}.ds{stroke:#9ca3af}.as{stroke:#db2777}
-@media (prefers-color-scheme: dark){
-.g{fill:#2f2e32}.s{fill:#242327}.f{fill:#1a191c}.l{fill:#46454b}.d{fill:#6f6e75}.a{fill:#f472b6}
-.ls{stroke:#46454b}.ds{stroke:#6f6e75}.as{stroke:#f472b6}}
 </style>
 <rect class="g" width="640" height="360"/>
 <rect class="s" x="86" y="110" width="140" height="140" rx="6"/>
