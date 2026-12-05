@@ -46,6 +46,9 @@ export const ui = {
     //'home.music.description': '音楽作品です。オリジナル曲やカバー曲を公開しています。',
 
     // Projects
+    'project.wifiCsi.title': 'M5StickC Plus：Wi-Fi CSI 送受信（Arduino）',
+    'project.wifiCsi.description': '2台の M5StickC Plus で Wi-Fi の CSI（チャネル状態情報）を送受信し、電波の揺らぎを波形で表示します。',
+
     'project.tm1637.title': 'TM1637 ライブラリ（C/C++）',
     'project.tm1637.description': 'Raspberry Pi Pico 向け、ディスプレイチップ TM1637 の C/C++ ライブラリです。',
 
@@ -135,6 +138,9 @@ export const ui = {
     //'home.music.description': 'This is a music work. Original songs and cover songs are published.',
 
     // Projects
+    'project.wifiCsi.title': 'M5StickC Plus: Wi-Fi CSI Sender & Receiver (Arduino)',
+    'project.wifiCsi.description': 'Two M5StickC Plus devices send and receive Wi-Fi CSI (channel state information) and show how the signal shifts as a waveform.',
+
     'project.tm1637.title': 'TM1637 Library (C/C++)',
     'project.tm1637.description': 'A C/C++ library for the TM1637 display chip on the Raspberry Pi Pico.',
 

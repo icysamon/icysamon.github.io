@@ -6,13 +6,16 @@ interface Props {
   title: string;
   description: string;
   date: string;
-  href: string;
+  // Leave out for a project with nothing to link to yet
+  href?: string;
   image: ImageMetadata;
   imageAlt: string;
 }
 import { getLangFromUrl } from "../i18n/utils";
 
 const { title, description, date, href, image, imageAlt } = Astro.props;
+// A link when there is somewhere to go, otherwise a plain block
+const Link = href ? "a" : "div";
 const lang = getLangFromUrl(Astro.url);
 const localeMap = { en: "en-US", ja: "ja-JP" } as const;
 const formattedDate = new Date(date).toLocaleDateString(localeMap[lang], {
@@ -25,7 +28,7 @@ const formattedDate = new Date(date).toLocaleDateString(localeMap[lang], {
 <article
   class="max-w-lg overflow-hidden rounded-md bg-slate-500/5 dark:bg-white/5"
 >
-  <a href={href} class="block overflow-hidden">
+  <Link href={href} class="block overflow-hidden">
     <!-- Column width of the grid: 1 column (max-w-lg), 2 from sm, 3 from lg, inside max-w-7xl minus px-6 and the gaps -->
     <Image
       alt={imageAlt}
@@ -36,7 +39,7 @@ const formattedDate = new Date(date).toLocaleDateString(localeMap[lang], {
       loading="eager"
       class="h-56 w-full object-cover transition-[scale] duration-500 ease-[cubic-bezier(0.2,0,0,1)] hover:scale-105 motion-reduce:transition-none sm:h-48 lg:h-64"
     />
-  </a>
+  </Link>
 
   <div class="p-4 sm:p-6">
     <time
@@ -46,11 +49,11 @@ const formattedDate = new Date(date).toLocaleDateString(localeMap[lang], {
       {formattedDate}
     </time>
 
-    <a href={href}>
-      <h3 class="mt-0.5 text-lg text-pink-600 hover:underline">
+    <Link href={href}>
+      <h3 class={`mt-0.5 text-lg text-pink-600 ${href ? "hover:underline" : ""}`}>
         {title}
       </h3>
-    </a>
+    </Link>
 
     <p
       class="mt-2 line-clamp-3 text-sm/relaxed text-gray-700 dark:text-gray-300"

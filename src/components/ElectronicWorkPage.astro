@@ -3,6 +3,7 @@ import ProjectCard from "../components/ProjectCard.astro";
 import Header from "../components/Header.astro";
 import PageHeading from "../components/PageHeading.astro";
 import Footer from "../components/Footer.astro";
+import wifiCsiImage from "../assets/electronic-work/m5stickc-plus-wifi-csi.webp";
 import tm1637Image from "../assets/electronic-work/raspberry-pi-pico-tm1637.jpg";
 import dht20Image from "../assets/electronic-work/raspberry-pi-pico-dht20.jpg";
 import sg90Image from "../assets/electronic-work/raspberry-pi-pico-sg90.jpg";
@@ -30,6 +31,13 @@ const translatePath = useTranslatedPath(lang);
   <div
     class="grid grid-cols-1 justify-items-center gap-4 sm:grid-cols-2 sm:gap-8 lg:grid-cols-3 [&>article]:w-full"
   >
+    <ProjectCard
+      title={t("project.wifiCsi.title")}
+      description={t("project.wifiCsi.description")}
+      date="2026-12-04"
+      image={wifiCsiImage}
+      imageAlt="M5StickC Plus Wi-Fi CSI"
+    />
     <ProjectCard
       title={t("project.tm1637.title")}
       description={t("project.tm1637.description")}
