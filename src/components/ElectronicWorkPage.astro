@@ -4,6 +4,7 @@ import Header from "../components/Header.astro";
 import PageHeading from "../components/PageHeading.astro";
 import Footer from "../components/Footer.astro";
 import wifiCsiImage from "../assets/electronic-work/m5stickc-plus-wifi-csi.webp";
+import homekitImage from "../assets/electronic-work/raspberry-pi-pico-homekit.webp";
 import tm1637Image from "../assets/electronic-work/raspberry-pi-pico-tm1637.jpg";
 import dht20Image from "../assets/electronic-work/raspberry-pi-pico-dht20.jpg";
 import sg90Image from "../assets/electronic-work/raspberry-pi-pico-sg90.jpg";
@@ -37,6 +38,14 @@ const translatePath = useTranslatedPath(lang);
       date="2026-12-04"
       image={wifiCsiImage}
       imageAlt="M5StickC Plus Wi-Fi CSI"
+    />
+    <ProjectCard
+      title={t("project.homekit.title")}
+      description={t("project.homekit.description")}
+      href="https://github.com/icysamon/rpi-pico-homekit"
+      date="2026-11-14"
+      image={homekitImage}
+      imageAlt="HomeKit"
     />
     <ProjectCard
       title={t("project.tm1637.title")}
