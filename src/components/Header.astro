@@ -11,6 +11,12 @@ const t = useTranslations(lang);
 const translatePath = useTranslatedPath(lang);
 const pathWithoutLang =
   Astro.url.pathname.replace(new RegExp(`^/${lang}(?=/|$)`), "") || "/";
+// Only the profile, the blog and the streaming page; the other pages are reached from the home page cards
+const navItems = [
+  { href: translatePath("/about"), label: t("nav.about") },
+  { href: t("link.blog"), label: t("nav.blog") },
+  { href: t("link.tunecore"), label: t("nav.streaming") },
+];
 ---
 
 <header class="bg-white dark:bg-[#242327]">
@@ -27,50 +33,18 @@ const pathWithoutLang =
         <!-- Same as blog.icysamon.com: the full menu from 853px, 28px apart; below that, the menu button -->
         <nav aria-label="Global" class="hidden min-[853px]:block">
           <ul class="flex items-center gap-7 text-[0.9375rem] tracking-wide whitespace-nowrap">
-            <li>
-              <a
-                class="font-medium text-gray-600 transition hover:text-gray-900 dark:text-gray-300 dark:hover:text-white"
-                href={translatePath("/about")}
-              >
-                {t("nav.about")}
-              </a>
-            </li>
-
-            <li>
-              <a
-                class="font-medium text-gray-600 transition hover:text-gray-900 dark:text-gray-300 dark:hover:text-white"
-                href={translatePath("/ai-tools")}
-              >
-                {t("nav.aiTools")}
-              </a>
-            </li>
-
-            <li>
-              <a
-                class="font-medium text-gray-600 transition hover:text-gray-900 dark:text-gray-300 dark:hover:text-white"
-                href={translatePath("/music")}
-              >
-                {t("nav.music")}
-              </a>
-            </li>
-
-            <li>
-              <a
-                class="font-medium text-gray-600 transition hover:text-gray-900 dark:text-gray-300 dark:hover:text-white"
-                href={translatePath("/electronic-work")}
-              >
-                {t("nav.electronicWork")}
-              </a>
-            </li>
-
-            <li>
-              <a
-                class="font-medium text-gray-600 transition hover:text-gray-900 dark:text-gray-300 dark:hover:text-white"
-                href={translatePath("/game")}
-              >
-                {t("nav.game")}
-              </a>
-            </li>
+            {
+              navItems.map(({ href, label }) => (
+                <li>
+                  <a
+                    class="font-medium text-gray-600 transition hover:text-gray-900 dark:text-gray-300 dark:hover:text-white"
+                    href={href}
+                  >
+                    {label}
+                  </a>
+                </li>
+              ))
+            }
           </ul>
         </nav>
       </div>
@@ -208,16 +182,10 @@ const pathWithoutLang =
 
     <ul class="mx-auto max-w-md space-y-6">
       {
-        [
-          { href: "/about", label: t("nav.about") },
-          { href: "/ai-tools", label: t("nav.aiTools") },
-          { href: "/music", label: t("nav.music") },
-          { href: "/electronic-work", label: t("nav.electronicWork") },
-          { href: "/game", label: t("nav.game") },
-        ].map(({ href, label }) => (
+        navItems.map(({ href, label }) => (
           <li class="px-2">
             <a
-              href={translatePath(href)}
+              href={href}
               class="block text-2xl font-bold tracking-tight text-gray-900 transition hover:text-pink-600 dark:text-gray-50 dark:hover:text-pink-400"
             >
               {label}

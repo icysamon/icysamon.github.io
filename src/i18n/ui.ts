@@ -16,6 +16,7 @@ export const ui = {
     'nav.music': '音楽',
     'sns.twitter': 'Twitter',
     'nav.blog': 'ブログ',
+    'nav.streaming': '音楽配信',
     'nav.request': 'リクエスト（停止中）',
     'dictionary.otherPlatforms': 'その他',
     'dictionary.niconico': 'ニコニコ',
@@ -104,7 +105,7 @@ export const ui = {
     // Free BGM
     'nav.freeBgm': 'フリー BGM',
     'home.freeBgm.title': 'フリー BGM',
-    'home.freeBgm.description': '無料で使える BGM を配布しています。',
+    'home.freeBgm.description': '個人・商用を問わず無料で使えるオリジナル BGM です。',
     'freeBgm.description': '個人・商用を問わず無料で使えるオリジナル BGM です。ご利用前に利用規約をお読みください。',
     'freeBgm.terms': '利用規約',
     'freeBgm.play': '再生',
@@ -138,6 +139,7 @@ export const ui = {
     'nav.music': 'Music',
     'sns.twitter': 'Twitter',
     'nav.blog': 'Blog',
+    'nav.streaming': 'Streaming',
     'nav.request': 'Request (Closed)',
     'dictionary.otherPlatforms': 'Others',
     'dictionary.niconico': 'Niconico',
@@ -224,7 +226,7 @@ export const ui = {
     // Free BGM
     'nav.freeBgm': 'Free BGM',
     'home.freeBgm.title': 'Free BGM',
-    'home.freeBgm.description': 'Background music, free to use.',
+    'home.freeBgm.description': 'Original background music, free for personal and commercial use.',
     'freeBgm.description': 'Original background music, free for personal and commercial use. Please read the Terms of Use first.',
     'freeBgm.terms': 'Terms of Use',
     'freeBgm.play': 'Play',
