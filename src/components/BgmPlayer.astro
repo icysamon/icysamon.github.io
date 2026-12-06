@@ -7,13 +7,14 @@ import { getLangFromUrl, useTranslations } from "../i18n/utils";
 // One album: cover + now playing + transport on top, the track list (with mp3/ogg downloads) below.
 // Only one player on the page plays at a time; a track that ends moves on to the next.
 interface Props {
+  id: string;
   title: string;
   cover: ImageMetadata;
   base: string;
   tracks: { file: string; title: { ja: string; en: string } }[];
 }
 
-const { title, cover, base, tracks } = Astro.props;
+const { id, title, cover, base, tracks } = Astro.props;
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
 const list = tracks.map((track) => ({
@@ -25,8 +26,11 @@ const list = tracks.map((track) => ({
 
 <section
   data-bgm-player
+  data-album={id}
   data-play-label={t("freeBgm.play")}
   data-pause-label={t("freeBgm.pause")}
+  data-mute-label={t("freeBgm.mute")}
+  data-unmute-label={t("freeBgm.unmute")}
   class="w-full overflow-hidden rounded-md bg-slate-500/5 dark:bg-white/5"
 >
   <audio preload="none" src={list[0].mp3}></audio>
@@ -80,7 +84,8 @@ const list = tracks.map((track) => ({
         </div>
       </div>
 
-      <div class="flex items-center justify-center gap-4 sm:justify-start">
+      <div class="flex items-center justify-center gap-4 sm:justify-between">
+      <div class="flex items-center gap-4">
         <button
           data-prev
           type="button"
@@ -116,10 +121,41 @@ const list = tracks.map((track) => ({
           </svg>
         </button>
       </div>
+
+        <!-- Volume, desktop only (a mouse/trackpad; phones use their own volume buttons): the button mutes,
+             the slider sets the level; each player has its own, kept between visits -->
+        <div class="hidden items-center gap-1 [@media(hover:hover)_and_(pointer:fine)]:flex">
+          <button
+            data-mute
+            type="button"
+            aria-label={t("freeBgm.mute")}
+            class="grid size-10 cursor-pointer place-items-center rounded-full text-gray-600 transition-colors hover:bg-slate-500/10 hover:text-gray-900 dark:text-gray-300 dark:hover:bg-white/10 dark:hover:text-white"
+          >
+            <svg viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M11 5 6 9H3v6h3l5 4V5Z" fill="currentColor" />
+              <path data-wave-1 d="M15.5 9.5a3.5 3.5 0 0 1 0 5" />
+              <path data-wave-2 d="M18.5 6.5a8 8 0 0 1 0 11" />
+              <path data-wave-x class="hidden" d="m16 9.5 5 5m0-5-5 5" />
+            </svg>
+          </button>
+          <input
+            data-volume
+            type="range"
+            min="0"
+            max="100"
+            value="100"
+            step="1"
+            aria-label={t("freeBgm.volume")}
+            class="bgm-seek w-20 sm:w-24"
+            style="--progress: 100%"
+          />
+        </div>
+      </div>
     </div>
   </div>
 
-  <ol class="border-t-2 border-white dark:border-[#242327]">
+  <!-- Like the blog's post list (blog.icysamon.com/posts/, list view): 44px rows, 1px lines inset 12px, rounded hover -->
+  <ol class="px-2 pb-2">
     {
       list.map((track, i) => (
         <li
@@ -127,14 +163,14 @@ const list = tracks.map((track) => ({
           data-current-track={i === 0 ? "" : undefined}
           data-src={track.mp3}
           data-title={track.title}
-          class="group flex items-center gap-3 border-white px-3 py-1.5 transition-colors not-first:border-t-2 hover:bg-slate-500/5 sm:px-4 dark:border-[#242327] dark:hover:bg-white/5"
+          class="bgm-row relative flex items-center gap-4 rounded-sm px-3 py-2 transition-colors hover:bg-slate-500/10 dark:hover:bg-white/10"
         >
           <button
             data-pick
             type="button"
-            class="flex min-w-0 grow cursor-pointer items-center gap-3 py-1.5 text-left"
+            class="flex min-w-0 grow cursor-pointer items-center gap-4 self-stretch text-left"
           >
-            <span class="grid w-6 shrink-0 place-items-center text-xs text-gray-400 tabular-nums dark:text-gray-500">
+            <span class="grid w-5 shrink-0 place-items-center text-xs text-gray-500 tabular-nums dark:text-gray-400">
               <span class="bgm-num">{String(i + 1).padStart(2, "0")}</span>
               <span class="bgm-eq" aria-hidden="true">
                 <i />
@@ -142,7 +178,7 @@ const list = tracks.map((track) => ({
                 <i />
               </span>
             </span>
-            <span class="bgm-title truncate text-sm text-gray-800 dark:text-gray-200">
+            <span class="bgm-title truncate text-sm/5 font-medium text-gray-900 dark:text-gray-50">
               {track.title}
             </span>
           </button>
@@ -225,6 +261,16 @@ const list = tracks.map((track) => ({
     transform: scale(1);
   }
 
+  /* Lines between rows, inset 12px like the blog's list */
+  .bgm-row + .bgm-row::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    inset-inline: 12px;
+    height: 1px;
+    background: var(--color-gray-200);
+  }
+
   /* Track list: the current track turns pink and swaps its number for little bars that move while playing */
   .bgm-eq {
     display: none;
@@ -297,6 +343,9 @@ const list = tracks.map((track) => ({
     [data-current-track] .bgm-title {
       color: var(--color-pink-400);
     }
+    .bgm-row + .bgm-row::before {
+      background: rgb(255 255 255 / 0.1);
+    }
   }
 </style>
 
@@ -305,6 +354,16 @@ const list = tracks.map((track) => ({
     Number.isFinite(s) ? `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}` : "--:--";
 
   const players = document.querySelectorAll<HTMLElement>("[data-bgm-player]");
+
+  // Each player keeps its own volume, remembered between visits
+  type Volume = { volume: number; muted: boolean };
+  const load = (key: string): Volume => {
+    try {
+      const v = JSON.parse(localStorage.getItem(key) ?? "");
+      if (typeof v.volume === "number" && typeof v.muted === "boolean") return v;
+    } catch {}
+    return { volume: 1, muted: false };
+  };
 
   players.forEach((player) => {
     const audio = player.querySelector("audio")!;
@@ -372,6 +431,42 @@ const list = tracks.map((track) => ({
       current.textContent = format(audio.currentTime);
       if (audio.duration) setProgress(audio.currentTime / audio.duration);
     });
+
+    // Volume
+    const key = `bgm-volume:${player.dataset.album}`;
+    const stored = load(key);
+    const save = () => {
+      try {
+        localStorage.setItem(key, JSON.stringify({ volume: audio.volume, muted: audio.muted }));
+      } catch {}
+    };
+    const mute = player.querySelector<HTMLButtonElement>("[data-mute]")!;
+    const volume = player.querySelector<HTMLInputElement>("[data-volume]")!;
+    const showVolume = () => {
+      const level = audio.muted ? 0 : audio.volume;
+      volume.value = String(Math.round(level * 100));
+      volume.style.setProperty("--progress", `${level * 100}%`);
+      mute.querySelector("[data-wave-1]")!.classList.toggle("hidden", level === 0);
+      mute.querySelector("[data-wave-2]")!.classList.toggle("hidden", level < 0.5);
+      mute.querySelector("[data-wave-x]")!.classList.toggle("hidden", level !== 0);
+      mute.setAttribute("aria-label", level === 0 ? player.dataset.unmuteLabel! : player.dataset.muteLabel!);
+    };
+    mute.addEventListener("click", () => {
+      if (audio.muted || audio.volume === 0) {
+        audio.muted = false;
+        if (audio.volume === 0) audio.volume = 0.5;
+      } else audio.muted = true;
+      save();
+    });
+    volume.addEventListener("input", () => {
+      audio.volume = Number(volume.value) / 100;
+      audio.muted = audio.volume === 0;
+      save();
+    });
+    audio.addEventListener("volumechange", showVolume);
+    audio.volume = stored.volume;
+    audio.muted = stored.muted;
+    showVolume();
 
     seek.addEventListener("input", () => {
       seeking = true;

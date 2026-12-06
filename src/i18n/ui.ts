@@ -113,6 +113,9 @@ export const ui = {
     'freeBgm.prev': '前の曲',
     'freeBgm.next': '次の曲',
     'freeBgm.seek': '再生位置',
+    'freeBgm.volume': '音量',
+    'freeBgm.mute': 'ミュート',
+    'freeBgm.unmute': 'ミュート解除',
 
     // AI tools
     'nav.aiTools': 'AI ツール',
@@ -234,6 +237,9 @@ export const ui = {
     'freeBgm.prev': 'Previous track',
     'freeBgm.next': 'Next track',
     'freeBgm.seek': 'Seek',
+    'freeBgm.volume': 'Volume',
+    'freeBgm.mute': 'Mute',
+    'freeBgm.unmute': 'Unmute',
 
     // AI tools
     'nav.aiTools': 'AI Tools',
