@@ -1,0 +1,38 @@
+---
+import BgmPlayer from "../components/BgmPlayer.astro";
+import Header from "../components/Header.astro";
+import PageHeading from "../components/PageHeading.astro";
+import Footer from "../components/Footer.astro";
+import { freeBgmAlbums } from "../data/freeBgm";
+import {
+  getLangFromUrl,
+  useTranslations,
+  useTranslatedPath,
+} from "../i18n/utils";
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+const translatePath = useTranslatedPath(lang);
+---
+
+<Header />
+<main class="mx-auto w-full max-w-3xl px-6 pt-4 pb-10">
+  <PageHeading
+    eyebrow="Free BGM"
+    title={t("nav.freeBgm")}
+    description={t("freeBgm.description")}
+  />
+  <a
+    href={translatePath("/free-bgm-terms")}
+    class="-mt-4 mb-8 inline-flex items-center gap-1.5 rounded-full px-4 py-1.5 text-sm text-pink-600 ring-1 ring-pink-600 transition-colors hover:bg-pink-600 hover:text-white dark:text-pink-400 dark:ring-pink-400 dark:hover:bg-pink-400 dark:hover:text-[#242327]"
+  >
+    {t("freeBgm.terms")}
+    <svg viewBox="0 0 20 20" class="size-4" fill="currentColor" aria-hidden="true">
+      <path fill-rule="evenodd" d="M7.2 14.8a.75.75 0 0 1 0-1.06L10.94 10 7.2 6.26a.75.75 0 1 1 1.06-1.06l4.27 4.27a.75.75 0 0 1 0 1.06L8.26 14.8a.75.75 0 0 1-1.06 0Z" clip-rule="evenodd" />
+    </svg>
+  </a>
+  <div class="flex flex-col gap-8">
+    {freeBgmAlbums.map((album) => <BgmPlayer {...album} />)}
+  </div>
+</main>
+<Footer />

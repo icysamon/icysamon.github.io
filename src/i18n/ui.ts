@@ -101,6 +101,18 @@ export const ui = {
     'game.unfinishedPuzzle.title': '未完成のパズル',
     'game.unfinishedPuzzle.description': '「BOOOMJAM（中国）」の参加作です。',
 
+    // Free BGM
+    'nav.freeBgm': 'フリー BGM',
+    'home.freeBgm.title': 'フリー BGM',
+    'home.freeBgm.description': '無料で使える BGM を配布しています。',
+    'freeBgm.description': '個人・商用を問わず無料で使えるオリジナル BGM です。ご利用前に利用規約をお読みください。',
+    'freeBgm.terms': '利用規約',
+    'freeBgm.play': '再生',
+    'freeBgm.pause': '一時停止',
+    'freeBgm.prev': '前の曲',
+    'freeBgm.next': '次の曲',
+    'freeBgm.seek': '再生位置',
+
     // AI tools
     'nav.aiTools': 'AI ツール',
     'home.aiTools.title': 'AI ツール',
@@ -208,6 +220,18 @@ export const ui = {
 
     'game.unfinishedPuzzle.title': 'Unfinished Puzzle',
     'game.unfinishedPuzzle.description': 'An entry for "BOOOMJAM (China)".',
+
+    // Free BGM
+    'nav.freeBgm': 'Free BGM',
+    'home.freeBgm.title': 'Free BGM',
+    'home.freeBgm.description': 'Background music, free to use.',
+    'freeBgm.description': 'Original background music, free for personal and commercial use. Please read the Terms of Use first.',
+    'freeBgm.terms': 'Terms of Use',
+    'freeBgm.play': 'Play',
+    'freeBgm.pause': 'Pause',
+    'freeBgm.prev': 'Previous track',
+    'freeBgm.next': 'Next track',
+    'freeBgm.seek': 'Seek',
 
     // AI tools
     'nav.aiTools': 'AI Tools',

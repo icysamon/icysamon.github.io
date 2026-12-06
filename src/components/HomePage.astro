@@ -2,6 +2,7 @@
 import electronicWorkImage from "../assets/electronic-work/cover.webp";
 import gameImage from "../assets/game/2023/happy-happy-happy.webp";
 import newSongImage from "../assets/album-cover/kawaii-squeeze.webp";
+import freeBgmImage from "../assets/album-cover/bgm-vol-2.webp";
 import musicImage from "../assets/album-cover/black-cat-and-apprentice-girls.webp";
 import Album from "../components/Album.astro";
 import FeatureCard from "../components/FeatureCard.astro";
@@ -61,6 +62,12 @@ const translatePath = useTranslatedPath(lang);
       description={t("home.musicWorks.description")}
       image={musicImage}
       href={translatePath("/music")}
+    />
+    <FeatureCard
+      title={t("home.freeBgm.title")}
+      description={t("home.freeBgm.description")}
+      image={freeBgmImage}
+      href={translatePath("/free-bgm")}
     />
     <FeatureCard
       title={t("home.game.title")}
