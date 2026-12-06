@@ -1,0 +1,19 @@
+---
+// canonical + hreflang for each page, so Google treats /foo/ and /en/foo/ as
+// language versions of one page instead of separate (duplicate) pages
+import { languages, defaultLang, showDefaultLang } from "../i18n/ui";
+import { getLangFromUrl } from "../i18n/utils";
+
+const lang = getLangFromUrl(Astro.url);
+// Path without the language prefix, always ending in "/" like the served URLs
+let path = Astro.url.pathname;
+if (lang !== defaultLang || showDefaultLang) path = path.slice(lang.length + 1) || "/";
+if (!path.endsWith("/")) path += "/";
+
+const urlFor = (l: string) =>
+  new URL(!showDefaultLang && l === defaultLang ? path : `/${l}${path}`, Astro.site).href;
+---
+
+<link rel="canonical" href={urlFor(lang)} />
+{Object.keys(languages).map((l) => <link rel="alternate" hreflang={l} href={urlFor(l)} />)}
+<link rel="alternate" hreflang="x-default" href={urlFor(defaultLang)} />

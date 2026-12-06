@@ -4,6 +4,15 @@ import { getLangFromUrl, useTranslations } from "../i18n/utils";
 import GoogleAnalytics from "../components/GoogleAnalytics.astro";
 import BackToTop from "../components/BackToTop.astro";
 import avatar from "../assets/avatar.webp";
+import AlternateLinks from "../components/AlternateLinks.astro";
+
+interface Props {
+  // Page name; the home page leaves it out and is titled just "icysamon"
+  title?: string;
+}
+
+const { title: pageTitle } = Astro.props;
+const title = pageTitle ? `${pageTitle} | icysamon` : "icysamon";
 
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
@@ -36,12 +45,13 @@ const structuredData = {
     <meta name="viewport" content="width=device-width" />
     <link rel="icon" href="/favicon.ico" />
     <meta name="generator" content={Astro.generator} />
-    <title>icysamon</title>
+    <title>{title}</title>
     <meta name="description" content={description} />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="icysamon" />
-    <meta property="og:title" content="icysamon" />
+    <meta property="og:title" content={title} />
     <meta property="og:url" content={pageUrl} />
+    <AlternateLinks />
     <meta property="og:description" content={description} />
     <meta property="og:image" content={imageUrl} />
     <meta property="og:image:width" content={String(avatar.width)} />

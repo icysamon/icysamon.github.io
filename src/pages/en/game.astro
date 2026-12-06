@@ -1,8 +1,11 @@
 ---
 import GamePage from "../../components/GamePage.astro";
 import Layout from "../../layouts/Layout.astro";
+import { getLangFromUrl, useTranslations } from "../../i18n/utils";
+
+const t = useTranslations(getLangFromUrl(Astro.url));
 ---
 
-<Layout>
+<Layout title={t("nav.game")}>
   <GamePage />
 </Layout>

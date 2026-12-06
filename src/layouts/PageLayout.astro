@@ -5,6 +5,7 @@ import Footer from "../components/Footer.astro";
 import GoogleAnalytics from "../components/GoogleAnalytics.astro";
 import BackToTop from "../components/BackToTop.astro";
 import avatar from "../assets/avatar.webp";
+import AlternateLinks from "../components/AlternateLinks.astro";
 import {
   getLangFromUrl,
   useTranslations,
@@ -15,6 +16,7 @@ const t = useTranslations(lang);
 const isProd = import.meta.env.PROD;
 const { frontmatter } = Astro.props;
 const imageUrl = new URL(avatar.src, Astro.site).href;
+const title = `${frontmatter.title} | icysamon`;
 const description = frontmatter.description ?? t("meta.description");
 
 const date = frontmatter.date ? new Date(frontmatter.date) : null;
@@ -26,7 +28,7 @@ const formattedDate = date?.toLocaleDateString(lang, {
 });
 ---
 
-<html lang="ja">
+<html lang={lang}>
   <head>
     <!-- Same font as the blog (blog.icysamon.com) -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -38,11 +40,12 @@ const formattedDate = date?.toLocaleDateString(lang, {
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width" />
     <link rel="icon" href="/favicon.ico" />
-    <title>{frontmatter.title}</title>
+    <title>{title}</title>
     <meta name="description" content={description} />
     <meta property="og:type" content="article" />
     <meta property="og:site_name" content="icysamon" />
-    <meta property="og:title" content={frontmatter.title} />
+    <meta property="og:title" content={title} />
+    <AlternateLinks />
     <meta property="og:description" content={description} />
     <meta property="og:image" content={imageUrl} />
     {isProd && <GoogleAnalytics />}

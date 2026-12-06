@@ -1,8 +1,11 @@
 ---
 import ElectronicWorkPage from "../components/ElectronicWorkPage.astro";
 import Layout from "../layouts/Layout.astro";
+import { getLangFromUrl, useTranslations } from "../i18n/utils";
+
+const t = useTranslations(getLangFromUrl(Astro.url));
 ---
 
-<Layout>
+<Layout title={t("nav.electronicWork")}>
   <ElectronicWorkPage />
 </Layout>
