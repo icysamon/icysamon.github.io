@@ -42,13 +42,13 @@ export const releases = [
   },
   {
     image: bgmVol2,
-    href: "https://linkco.re/fETeZQpE",
+    href: "https://linkco.re/t9gDcXBE",
     title: { ja: "BGM Vol. 2", en: "BGM Vol. 2" },
     date: "2026-01-25",
   },
   {
     image: bgmVol1,
-    href: "https://linkco.re/pe6C4txT",
+    href: "https://linkco.re/dbCc75NN",
     title: { ja: "BGM Vol. 1", en: "BGM Vol. 1" },
     date: "2025-12-25",
   },
